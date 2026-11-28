@@ -636,6 +636,10 @@ window.addEventListener("offline", () => {
   updateDbStatusBadge("local");
 });
 
+
+
+
+
 // =========================================================
 // INDEXEDDB HELPER (Kubika Amadosiye mu buryo bwihuse)
 // =========================================================
