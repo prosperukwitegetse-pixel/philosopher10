@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-
+﻿
 
 // =========================================================
 // 0. FIREBASE REALTIME DATABASE + STORAGE + LOCAL FALLBACK
@@ -161,7 +160,7 @@ function isCurrentUserAdmin() {
 
 function requireAdminPermission(actionLabel = "gukora iki gikorwa") {
   if (!isCurrentUserAdmin()) {
-    alert(`⛔ Ntibyemewe! Admin ni we wenyine utanga uburenganzira cyangwa wemerewe ${actionLabel}.`);
+    alert(`â›” Ntibyemewe! Admin ni we wenyine utanga uburenganzira cyangwa wemerewe ${actionLabel}.`);
     return false;
   }
   return true;
@@ -447,7 +446,7 @@ function handleSignUp(event) {
   const password = passEl ? passEl.value.trim() : "";
 
   if (!email) {
-    alert("⚠️ Nyamuneka shyiramo imeri (email).");
+    alert("âš ï¸ Nyamuneka shyiramo imeri (email).");
     return;
   }
 
@@ -492,7 +491,7 @@ function handleSignIn(event) {
   const password = passEl ? passEl.value.trim() : "";
 
   if (!email) {
-    alert("⚠️ Nyamuneka shyiramo imeri yawe.");
+    alert("âš ï¸ Nyamuneka shyiramo imeri yawe.");
     return;
   }
 
@@ -581,7 +580,7 @@ async function syncWithCloud(showFeedback = false) {
     isCloudConnected = false;
     updateDbStatusBadge("local");
     if (showFeedback) {
-      alert("ℹ️ Ukoresha Local Fallback (nta internet ihari cyangwa Cloud ntiyahujwe). Amakuru abitswe muri localStorage.");
+      alert("â„¹ï¸ Ukoresha Local Fallback (nta internet ihari cyangwa Cloud ntiyahujwe). Amakuru abitswe muri localStorage.");
     }
     return false;
   }
@@ -607,21 +606,21 @@ async function syncWithCloud(showFeedback = false) {
       isCloudConnected = true;
       updateDbStatusBadge("cloud");
       if (showFeedback) {
-        alert("✅ Amakuru yahujwe neza n'ama-nodes ya Firebase Realtime Database!");
+        alert("âœ… Amakuru yahujwe neza n'ama-nodes ya Firebase Realtime Database!");
       }
       return true;
     } catch {
       isCloudConnected = false;
       updateDbStatusBadge("local");
       if (showFeedback) {
-        alert("⚠️ Ntabwo byashobotse guhuza na Firebase ubu. Sisitemu irakomeza gukoresha Local Fallback.");
+        alert("âš ï¸ Ntabwo byashobotse guhuza na Firebase ubu. Sisitemu irakomeza gukoresha Local Fallback.");
       }
       return false;
     }
   }
 
   if (showFeedback) {
-    alert("ℹ️ Igenamiterere rya Firebase ntiriratangizwa neza.");
+    alert("â„¹ï¸ Igenamiterere rya Firebase ntiriratangizwa neza.");
   }
   return false;
 }
@@ -704,10 +703,10 @@ function readFileAsDataUrlFast(file) {
 if (isDashboardPage()) {
   const currentUser = getCurrentUser();
   if (!currentUser) {
-    alert("❌ Ntubyemerewe! Banza winjire ufite konti y'ukuri.");
+    alert("âŒ Ntubyemerewe! Banza winjire ufite konti y'ukuri.");
     window.location.href = getLoginHref();
   } else if (currentUser.role !== "Admin" && currentUser.status !== "Active") {
-    alert("⏳ Konti yawe iracyari kuri Pending. Tegereza ko Admin aguha approval mbere yo gukoresha dashboard.");
+    alert("â³ Konti yawe iracyari kuri Pending. Tegereza ko Admin aguha approval mbere yo gukoresha dashboard.");
     clearCurrentUserSession();
     window.location.href = getLoginHref();
   }
@@ -766,13 +765,13 @@ function handleForgotPassword(event) {
   const found = users.find(u => (u.email || "").trim().toLowerCase() === email);
 
   if (!found) {
-    alert("❌ Iyi meri ntabwo iboneka muri sisitemu.");
+    alert("âŒ Iyi meri ntabwo iboneka muri sisitemu.");
     return;
   }
 
   resetTargetEmail = email;
   resetVerificationCode = String(Math.floor(1000 + Math.random() * 9000));
-  alert(`📩 Code yawe yo guhindura ijambo ry'ibanga ni: ${resetVerificationCode}`);
+  alert(`ðŸ“© Code yawe yo guhindura ijambo ry'ibanga ni: ${resetVerificationCode}`);
 
   if (forgotBox) forgotBox.style.display = "none";
   if (resetBox) resetBox.style.display = "block";
@@ -789,12 +788,12 @@ function handleResetPassword(event) {
   const newPassword = newPassInput.value.trim();
 
   if (!resetTargetEmail || code !== resetVerificationCode) {
-    alert("❌ Code mwanditse si yo!");
+    alert("âŒ Code mwanditse si yo!");
     return;
   }
 
   if (newPassword.length < 3) {
-    alert("⚠️ Ijambo ry'ibanga rigomba kugira nibura inyuguti 3.");
+    alert("âš ï¸ Ijambo ry'ibanga rigomba kugira nibura inyuguti 3.");
     return;
   }
 
@@ -810,13 +809,13 @@ function handleResetPassword(event) {
   });
 
   if (!updated) {
-    alert("❌ Konti ntiyabonetse kugira ngo ihindurwe.");
+    alert("âŒ Konti ntiyabonetse kugira ngo ihindurwe.");
     return;
   }
 
   setCollection(STORAGE_KEYS.users, users);
 
-  alert("✅ Ijambo ry'ibanga ryahinduwe neza! Ubu ushobora kwinjira ukoresheje ijambo ry'ibanga rishya.");
+  alert("âœ… Ijambo ry'ibanga ryahinduwe neza! Ubu ushobora kwinjira ukoresheje ijambo ry'ibanga rishya.");
   if (resetBox) resetBox.style.display = "none";
   codeInput.value = "";
   newPassInput.value = "";
@@ -837,7 +836,7 @@ function handleSignUp(event) {
   let users = getCollection(STORAGE_KEYS.users, []);
 
   if (users.some(u => (u.email || "").toLowerCase() === email) || email === "admin@gmail.com") {
-    alert("❌ Iyi email isanzwe ikoreshwa!");
+    alert("âŒ Iyi email isanzwe ikoreshwa!");
     return;
   }
 
@@ -856,7 +855,7 @@ function handleSignUp(event) {
   users.push(newUser);
   setCollection(STORAGE_KEYS.users, users);
 
-  alert("⏳ Konti yawe yoherejwe (Status: Pending)! Ntushobora guhita winjira utahawe approval na Admin.");
+  alert("â³ Konti yawe yoherejwe (Status: Pending)! Ntushobora guhita winjira utahawe approval na Admin.");
   if (container) container.classList.remove("right-panel-active");
   event.target.reset();
 }
@@ -886,12 +885,12 @@ function handleSignIn(event) {
   );
 
   if (!foundUser) {
-    alert("❌ Imeri cyangwa ijambo ry'ibanga si byo! Banza wuzuze neza cyangwa wiyandikishe.");
+    alert("âŒ Imeri cyangwa ijambo ry'ibanga si byo! Banza wuzuze neza cyangwa wiyandikishe.");
     return;
   }
 
   if (foundUser.status !== "Active") {
-    alert("⏳ Konti yawe ntabwo irahabwa approval (Status: Pending). Tegereza ko Admin aguha uburenganzira mbere yo kwinjira.");
+    alert("â³ Konti yawe ntabwo irahabwa approval (Status: Pending). Tegereza ko Admin aguha uburenganzira mbere yo kwinjira.");
     return;
   }
 
@@ -906,7 +905,7 @@ function switchTab(tabId) {
   const isAdmin = isCurrentUserAdmin();
 
   if (tabId === "users" && !isAdmin) {
-    alert("⛔ Tab ya Users (Approval) igenewe Admin wenyine.");
+    alert("â›” Tab ya Users (Approval) igenewe Admin wenyine.");
     tabId = "home";
   }
 
@@ -1055,7 +1054,7 @@ function approveUser(userId) {
   let users = getCollection(STORAGE_KEYS.users, []);
   users = users.map(u => (String(u.id) === String(userId) ? { ...u, status: "Active" } : u));
   setCollection(STORAGE_KEYS.users, users);
-  alert("✅ Umukoresha yahawe uburenganzira (Active)!");
+  alert("âœ… Umukoresha yahawe uburenganzira (Active)!");
   refreshAllDashboardViews();
 }
 
@@ -1064,7 +1063,7 @@ function setUserPending(userId) {
   let users = getCollection(STORAGE_KEYS.users, []);
   users = users.map(u => (String(u.id) === String(userId) ? { ...u, status: "Pending" } : u));
   setCollection(STORAGE_KEYS.users, users);
-  alert("⚠️ Konti yasubijwe kuri Pending.");
+  alert("âš ï¸ Konti yasubijwe kuri Pending.");
   refreshAllDashboardViews();
 }
 
@@ -1073,17 +1072,17 @@ function makeUserAdmin(userId) {
   let users = getCollection(STORAGE_KEYS.users, []);
   users = users.map(u => (String(u.id) === String(userId) ? { ...u, role: "Admin", status: "Active" } : u));
   setCollection(STORAGE_KEYS.users, users);
-  alert("✅ Umuser yahinduwe Admin kandi ahawe uburenganzira!");
+  alert("âœ… Umuser yahinduwe Admin kandi ahawe uburenganzira!");
   refreshAllDashboardViews();
 }
 
 function deleteUser(userId) {
   if (!requireAdminPermission("gusiba umukoresha")) return;
-  if (!confirm("⚠️ Urashaka rwose gusiba uyu mukoresha muri system?")) return;
+  if (!confirm("âš ï¸ Urashaka rwose gusiba uyu mukoresha muri system?")) return;
   let users = getCollection(STORAGE_KEYS.users, []);
   users = users.filter(u => String(u.id) !== String(userId));
   setCollection(STORAGE_KEYS.users, users);
-  alert("✅ Umukoresha yasibwe neza!");
+  alert("âœ… Umukoresha yasibwe neza!");
   refreshAllDashboardViews();
 }
 
@@ -1117,7 +1116,7 @@ function exportSystemBackup() {
 
   localStorage.setItem(STORAGE_KEYS.lastBackup, new Date().toISOString());
   renderLastBackupInfo();
-  alert("✅ Backup (.json) yamanuwe neza!");
+  alert("âœ… Backup (.json) yamanuwe neza!");
 }
 
 function importSystemBackup(event) {
@@ -1126,7 +1125,7 @@ function importSystemBackup(event) {
   const file = (event && event.target && event.target.files && event.target.files[0]) ||
     (fileInput && fileInput.files && fileInput.files[0]);
   if (!file) {
-    alert("⚠️ Nyamuneka hitamo dosiye ya .json mbere yo gukanda Restore.");
+    alert("âš ï¸ Nyamuneka hitamo dosiye ya .json mbere yo gukanda Restore.");
     return;
   }
 
@@ -1136,15 +1135,15 @@ function importSystemBackup(event) {
       const parsed = JSON.parse(e.target.result);
       const dataToRestore = parsed.state || parsed;
       if (!applyFullSystemState(dataToRestore)) {
-        alert("❌ Dosiye ya backup ntabwo ifite imiterere yemewe.");
+        alert("âŒ Dosiye ya backup ntabwo ifite imiterere yemewe.");
         return;
       }
 
       saveCollectionToCloud("restore_backup", getFullSystemState());
-      alert("✅ Amakuru yagaruwe neza (Restore completed)!");
+      alert("âœ… Amakuru yagaruwe neza (Restore completed)!");
       refreshAllDashboardViews();
     } catch {
-      alert("❌ Dosiye yatoranyijwe si JSON nziza.");
+      alert("âŒ Dosiye yatoranyijwe si JSON nziza.");
     } finally {
       if (event && event.target) event.target.value = "";
       if (fileInput) fileInput.value = "";
@@ -1252,7 +1251,7 @@ async function downloadDocumentFile(docId) {
   const systemDocs = getCollection(STORAGE_KEYS.docs, []);
   const doc = systemDocs.find(d => String(d.id) === String(docId));
   if (!doc) {
-    alert("❌ Inyandiko ntiyabonetse.");
+    alert("âŒ Inyandiko ntiyabonetse.");
     return;
   }
 
@@ -1260,7 +1259,7 @@ async function downloadDocumentFile(docId) {
   const sourceUrl = await resolveDocumentSourceUrl(doc);
 
   if (!sourceUrl) {
-    alert("⚠️ Iyi dosiye nta fayilo ifatika ifite yo kumanura.");
+    alert("âš ï¸ Iyi dosiye nta fayilo ifatika ifite yo kumanura.");
     return;
   }
 
@@ -1305,23 +1304,23 @@ async function uploadDocumentFromBrowser() {
   const file = fileInput && fileInput.files ? fileInput.files[0] : null;
 
   if (!title) {
-    alert("⚠️ Nyamuneka shyiramo izina ry'inyandiko (Title).");
+    alert("âš ï¸ Nyamuneka shyiramo izina ry'inyandiko (Title).");
     return;
   }
 
   if (!file) {
-    alert("⚠️ Nyamuneka hitamo Image, PDF, Word, Sheet, cyangwa PowerPoint.");
+    alert("âš ï¸ Nyamuneka hitamo Image, PDF, Word, Sheet, cyangwa PowerPoint.");
     return;
   }
 
   const maxMB = 1024;
   if (file.size > maxMB * 1024 * 1024) {
-    alert(`⚠️ Ifayilo ni nini cyane (irengeje ${maxMB} MB).`);
+    alert(`âš ï¸ Ifayilo ni nini cyane (irengeje ${maxMB} MB).`);
     return;
   }
 
   if (progressText) {
-    progressText.textContent = "⏳ Birimo kujya mu bubiko na Firebase Realtime Database...";
+    progressText.textContent = "â³ Birimo kujya mu bubiko na Firebase Realtime Database...";
   }
 
   try {
@@ -1412,14 +1411,14 @@ async function uploadDocumentFromBrowser() {
     if (titleInput) titleInput.value = "";
     if (fileInput) fileInput.value = "";
     if (progressText) {
-      progressText.textContent = `✅ Byageze mu bubiko na Realtime DB (${sizeLabel})!`;
+      progressText.textContent = `âœ… Byageze mu bubiko na Realtime DB (${sizeLabel})!`;
     }
   } catch (err) {
     console.error("Upload error:", err);
     if (progressText) {
-      progressText.textContent = "❌ Ntibikunze kujya mu bubiko.";
+      progressText.textContent = "âŒ Ntibikunze kujya mu bubiko.";
     }
-    alert("❌ Habaye ikibazo mu kubika inyandiko.");
+    alert("âŒ Habaye ikibazo mu kubika inyandiko.");
   }
 }
 
@@ -1439,8 +1438,8 @@ function renderDocumentsList() {
   systemDocs.forEach((doc, index) => {
     const docTitle = doc.title || doc.fileName || "Document";
     const fileName = doc.fileName || docTitle;
-    const sizeText = doc.sizeLabel || doc.fileSize || (doc.sizeKB ? `${doc.sizeKB} KB` : "—");
-    const dateText = doc.uploadedAt || doc.uploadDate || "—";
+    const sizeText = doc.sizeLabel || doc.fileSize || (doc.sizeKB ? `${doc.sizeKB} KB` : "â€”");
+    const dateText = doc.uploadedAt || doc.uploadDate || "â€”";
 
     const viewBtn = `<button type="button" onclick="viewDocumentInline('${doc.id}')" style="background:#0284c7; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:11px;">
       <i class="fa-solid fa-eye"></i> Reba
@@ -1629,7 +1628,7 @@ async function viewDocumentInline(docId) {
         const htmlTable = XLSX.utils.sheet_to_html(workbook.Sheets[sheetName]);
         sheetsHtml += `
           <div style="margin-bottom:24px;">
-            <div style="font-weight:700; color:#0284c7; margin-bottom:8px; font-size:14px;">📊 Sheet: ${escapeHtmlSafe(sheetName)}</div>
+            <div style="font-weight:700; color:#0284c7; margin-bottom:8px; font-size:14px;">ðŸ“Š Sheet: ${escapeHtmlSafe(sheetName)}</div>
             <div style="overflow-x:auto; border:1px solid #cbd5e1; border-radius:8px;">${htmlTable}</div>
           </div>
         `;
@@ -1645,7 +1644,7 @@ async function viewDocumentInline(docId) {
     }
   }
 
-  // 6. Izindi dosiye (.doc, .ppt) — zimanurwa ako kanya
+  // 6. Izindi dosiye (.doc, .ppt) â€” zimanurwa ako kanya
   viewerEl.innerHTML = `
     <div style="width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:#0f172a; color:#e2e8f0; padding:24px; text-align:center;">
       <i class="fa-solid fa-file-arrow-down" style="font-size:34px; color:#38bdf8;"></i>
@@ -1673,7 +1672,7 @@ function closeDocumentPreview() {
 
 async function deleteDocument(docId) {
   if (!requireAdminPermission("gusiba amadosiye")) return;
-  if (!confirm("⚠️ Urashaka rwose gusiba iyi nyandiko muri system na Realtime Database?")) return;
+  if (!confirm("âš ï¸ Urashaka rwose gusiba iyi nyandiko muri system na Realtime Database?")) return;
 
   const systemDocs = getCollection(STORAGE_KEYS.docs, []);
   const targetDoc = systemDocs.find(d => String(d.id) === String(docId));
@@ -1697,7 +1696,7 @@ async function deleteDocument(docId) {
     }
   }
 
-  alert("✅ Inyandiko yasibwe neza!");
+  alert("âœ… Inyandiko yasibwe neza!");
 }
 
 // =========================================================
@@ -1876,7 +1875,7 @@ function saveHomeFinancialUser(event) {
   const rawName = nameInput.value.trim();
   const amount = amountInput.value.trim();
   if (!rawName || !amount) {
-    alert("⚠️ Nyamuneka andika izina n'umubare w'amafaranga.");
+    alert("âš ï¸ Nyamuneka andika izina n'umubare w'amafaranga.");
     return;
   }
 
@@ -1937,7 +1936,7 @@ function updateHomeProfilePicture(event) {
     fileInput.value = "";
     applyUserProfileUI();
     renderAdminTable();
-    alert("✅ Ifoto y'umwirondoro yahinduwe neza!");
+    alert("âœ… Ifoto y'umwirondoro yahinduwe neza!");
   };
   reader.readAsDataURL(file);
 }
@@ -1949,7 +1948,7 @@ function saveUserProfileChanges() {
 
   const newName = nameInput.value.trim();
   if (!newName) {
-    alert("⚠️ Nyamuneka andika izina rishya.");
+    alert("âš ï¸ Nyamuneka andika izina rishya.");
     return;
   }
 
@@ -1963,7 +1962,7 @@ function saveUserProfileChanges() {
   nameInput.value = "";
   applyUserProfileUI();
   renderAdminTable();
-  alert("✅ Umwirondoro wahinduwe neza!");
+  alert("âœ… Umwirondoro wahinduwe neza!");
 }
 
 function applyUserProfileUI() {
@@ -1989,7 +1988,7 @@ function applyUserProfileUI() {
 
   const welcomeTitle = document.getElementById("welcomeTitle");
   if (welcomeTitle) {
-    welcomeTitle.innerText = `🏠 Ikaze kuri Home, ${currentUser.name || "Umukoresha"}`;
+    welcomeTitle.innerText = `ðŸ  Ikaze kuri Home, ${currentUser.name || "Umukoresha"}`;
   }
 
   const isAdmin = currentUser.role === "Admin";
@@ -2092,7 +2091,7 @@ function renderChatMessages() {
 
 function deleteChatMessage(messageId) {
   if (!requireAdminPermission("gusiba ubutumwa")) return;
-  if (!confirm("⚠️ Urashaka rwose gusiba ubu butumwa?")) return;
+  if (!confirm("âš ï¸ Urashaka rwose gusiba ubu butumwa?")) return;
 
   let messages = getCollection(STORAGE_KEYS.chat, []);
   messages = messages.filter(msg => String(msg.id) !== String(messageId));
@@ -2102,7 +2101,7 @@ function deleteChatMessage(messageId) {
 
 function clearAllChatMessages() {
   if (!requireAdminPermission("gusiba ubutumwa bwose")) return;
-  if (!confirm("⚠️ Urashaka gusiba ubutumwa bwose bw'ikiganiro?")) return;
+  if (!confirm("âš ï¸ Urashaka gusiba ubutumwa bwose bw'ikiganiro?")) return;
 
   setCollection(STORAGE_KEYS.chat, []);
   renderChatMessages();
@@ -2201,7 +2200,7 @@ function renderAnnouncements() {
 
 function deleteAnnouncement(announcementId) {
   if (!requireAdminPermission("gusiba amatangazo")) return;
-  if (!confirm("⚠️ Urashaka rwose gusiba iri tangazo?")) return;
+  if (!confirm("âš ï¸ Urashaka rwose gusiba iri tangazo?")) return;
 
   let list = getCollection(STORAGE_KEYS.announcements, []);
   list = list.filter(item => String(item.id) !== String(announcementId));
@@ -2238,7 +2237,7 @@ function submitFeedbackItem() {
 
 function deleteFeedbackItem(feedbackId) {
   if (!requireAdminPermission("gusiba ibitekerezo")) return;
-  if (!confirm("⚠️ Urashaka gusiba iki gitekerezo / icyifuzo?")) return;
+  if (!confirm("âš ï¸ Urashaka gusiba iki gitekerezo / icyifuzo?")) return;
 
   let list = getCollection(STORAGE_KEYS.feedback, []);
   list = list.filter(item => String(item.id) !== String(feedbackId));
@@ -2248,7 +2247,7 @@ function deleteFeedbackItem(feedbackId) {
 
 function clearAllFeedbackItems() {
   if (!requireAdminPermission("gusiba ibitekerezo byose")) return;
-  if (!confirm("⚠️ Urashaka gusiba ibyifuzo n'ibitekerezo byose?")) return;
+  if (!confirm("âš ï¸ Urashaka gusiba ibyifuzo n'ibitekerezo byose?")) return;
 
   setCollection(STORAGE_KEYS.feedback, []);
   renderFeedbackItems();
@@ -2294,7 +2293,7 @@ function renderFeedbackItems() {
     container.innerHTML += `
       <div style="background:#1e293b; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; font-size:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px; gap:8px;">
-          <strong style="color:#6ee7b7;">${escapeHtmlSafe(item.category)} • ${escapeHtmlSafe(item.author)} (${escapeHtmlSafe(item.role)})</strong>
+          <strong style="color:#6ee7b7;">${escapeHtmlSafe(item.category)} â€¢ ${escapeHtmlSafe(item.author)} (${escapeHtmlSafe(item.role)})</strong>
           <span style="display:inline-flex; align-items:center; gap:6px; font-size:10px; color:#94a3b8;">
             <span>${escapeHtmlSafe(sentLabel)}</span>
             ${deleteSingleBtn}
@@ -2425,7 +2424,6 @@ document.addEventListener("DOMContentLoaded", () => {
     syncWithCloud(false);
   }
 });
-=======
 
 
 // =========================================================
@@ -2576,7 +2574,7 @@ function isCurrentUserAdmin() {
 
 function requireAdminPermission(actionLabel = "gukora iki gikorwa") {
   if (!isCurrentUserAdmin()) {
-    alert(`⛔ Ntibyemewe! Admin ni we wenyine utanga uburenganzira cyangwa wemerewe ${actionLabel}.`);
+    alert(`â›” Ntibyemewe! Admin ni we wenyine utanga uburenganzira cyangwa wemerewe ${actionLabel}.`);
     return false;
   }
   return true;
@@ -2869,7 +2867,7 @@ async function syncWithCloud(showFeedback = false) {
     isCloudConnected = false;
     updateDbStatusBadge("local");
     if (showFeedback) {
-      alert("ℹ️ Ukoresha Local Fallback (nta internet ihari cyangwa Cloud ntiyahujwe). Amakuru abitswe muri localStorage.");
+      alert("â„¹ï¸ Ukoresha Local Fallback (nta internet ihari cyangwa Cloud ntiyahujwe). Amakuru abitswe muri localStorage.");
     }
     return false;
   }
@@ -2894,21 +2892,21 @@ async function syncWithCloud(showFeedback = false) {
       isCloudConnected = true;
       updateDbStatusBadge("cloud");
       if (showFeedback) {
-        alert("✅ Amakuru yahujwe neza n'ama-nodes ya Firebase Realtime Database!");
+        alert("âœ… Amakuru yahujwe neza n'ama-nodes ya Firebase Realtime Database!");
       }
       return true;
     } catch {
       isCloudConnected = false;
       updateDbStatusBadge("local");
       if (showFeedback) {
-        alert("⚠️ Ntabwo byashobotse guhuza na Firebase ubu. Sisitemu irakomeza gukoresha Local Fallback.");
+        alert("âš ï¸ Ntabwo byashobotse guhuza na Firebase ubu. Sisitemu irakomeza gukoresha Local Fallback.");
       }
       return false;
     }
   }
 
   if (showFeedback) {
-    alert("ℹ️ Igenamiterere rya Firebase ntiriratangizwa neza.");
+    alert("â„¹ï¸ Igenamiterere rya Firebase ntiriratangizwa neza.");
   }
   return false;
 }
@@ -2986,10 +2984,10 @@ function readFileAsDataUrlFast(file) {
 if (isDashboardPage()) {
   const currentUser = getCurrentUser();
   if (!currentUser) {
-    alert("❌ Ntubyemerewe! Banza winjire ufite konti y'ukuri.");
+    alert("âŒ Ntubyemerewe! Banza winjire ufite konti y'ukuri.");
     window.location.href = getLoginHref();
   } else if (currentUser.role !== "Admin" && currentUser.status !== "Active") {
-    alert("⏳ Konti yawe iracyari kuri Pending. Tegereza ko Admin aguha approval mbere yo gukoresha dashboard.");
+    alert("â³ Konti yawe iracyari kuri Pending. Tegereza ko Admin aguha approval mbere yo gukoresha dashboard.");
     clearCurrentUserSession();
     window.location.href = getLoginHref();
   }
@@ -3048,13 +3046,13 @@ function handleForgotPassword(event) {
   const found = users.find(u => (u.email || "").trim().toLowerCase() === email);
 
   if (!found) {
-    alert("❌ Iyi meri ntabwo iboneka muri sisitemu.");
+    alert("âŒ Iyi meri ntabwo iboneka muri sisitemu.");
     return;
   }
 
   resetTargetEmail = email;
   resetVerificationCode = String(Math.floor(1000 + Math.random() * 9000));
-  alert(`📩 Code yawe yo guhindura ijambo ry'ibanga ni: ${resetVerificationCode}`);
+  alert(`ðŸ“© Code yawe yo guhindura ijambo ry'ibanga ni: ${resetVerificationCode}`);
 
   if (forgotBox) forgotBox.style.display = "none";
   if (resetBox) resetBox.style.display = "block";
@@ -3071,12 +3069,12 @@ function handleResetPassword(event) {
   const newPassword = newPassInput.value.trim();
 
   if (!resetTargetEmail || code !== resetVerificationCode) {
-    alert("❌ Code mwanditse si yo!");
+    alert("âŒ Code mwanditse si yo!");
     return;
   }
 
   if (newPassword.length < 3) {
-    alert("⚠️ Ijambo ry'ibanga rigomba kugira nibura inyuguti 3.");
+    alert("âš ï¸ Ijambo ry'ibanga rigomba kugira nibura inyuguti 3.");
     return;
   }
 
@@ -3092,13 +3090,13 @@ function handleResetPassword(event) {
   });
 
   if (!updated) {
-    alert("❌ Konti ntiyabonetse kugira ngo ihindurwe.");
+    alert("âŒ Konti ntiyabonetse kugira ngo ihindurwe.");
     return;
   }
 
   setCollection(STORAGE_KEYS.users, users);
 
-  alert("✅ Ijambo ry'ibanga ryahinduwe neza! Ubu ushobora kwinjira ukoresheje ijambo ry'ibanga rishya.");
+  alert("âœ… Ijambo ry'ibanga ryahinduwe neza! Ubu ushobora kwinjira ukoresheje ijambo ry'ibanga rishya.");
   if (resetBox) resetBox.style.display = "none";
   codeInput.value = "";
   newPassInput.value = "";
@@ -3119,7 +3117,7 @@ function handleSignUp(event) {
   let users = getCollection(STORAGE_KEYS.users, []);
 
   if (users.some(u => (u.email || "").toLowerCase() === email) || email === "admin@gmail.com") {
-    alert("❌ Iyi email isanzwe ikoreshwa!");
+    alert("âŒ Iyi email isanzwe ikoreshwa!");
     return;
   }
 
@@ -3138,7 +3136,7 @@ function handleSignUp(event) {
   users.push(newUser);
   setCollection(STORAGE_KEYS.users, users);
 
-  alert("⏳ Konti yawe yoherejwe (Status: Pending)! Ntushobora guhita winjira utahawe approval na Admin.");
+  alert("â³ Konti yawe yoherejwe (Status: Pending)! Ntushobora guhita winjira utahawe approval na Admin.");
   if (container) container.classList.remove("right-panel-active");
   event.target.reset();
 }
@@ -3168,12 +3166,12 @@ function handleSignIn(event) {
   );
 
   if (!foundUser) {
-    alert("❌ Imeri cyangwa ijambo ry'ibanga si byo! Banza wuzuze neza cyangwa wiyandikishe.");
+    alert("âŒ Imeri cyangwa ijambo ry'ibanga si byo! Banza wuzuze neza cyangwa wiyandikishe.");
     return;
   }
 
   if (foundUser.status !== "Active") {
-    alert("⏳ Konti yawe ntabwo irahabwa approval (Status: Pending). Tegereza ko Admin aguha uburenganzira mbere yo kwinjira.");
+    alert("â³ Konti yawe ntabwo irahabwa approval (Status: Pending). Tegereza ko Admin aguha uburenganzira mbere yo kwinjira.");
     return;
   }
 
@@ -3188,7 +3186,7 @@ function switchTab(tabId) {
   const isAdmin = isCurrentUserAdmin();
 
   if (tabId === "users" && !isAdmin) {
-    alert("⛔ Tab ya Users (Approval) igenewe Admin wenyine.");
+    alert("â›” Tab ya Users (Approval) igenewe Admin wenyine.");
     tabId = "home";
   }
 
@@ -3337,7 +3335,7 @@ function approveUser(userId) {
   let users = getCollection(STORAGE_KEYS.users, []);
   users = users.map(u => (String(u.id) === String(userId) ? { ...u, status: "Active" } : u));
   setCollection(STORAGE_KEYS.users, users);
-  alert("✅ Umukoresha yahawe uburenganzira (Active)!");
+  alert("âœ… Umukoresha yahawe uburenganzira (Active)!");
   refreshAllDashboardViews();
 }
 
@@ -3346,7 +3344,7 @@ function setUserPending(userId) {
   let users = getCollection(STORAGE_KEYS.users, []);
   users = users.map(u => (String(u.id) === String(userId) ? { ...u, status: "Pending" } : u));
   setCollection(STORAGE_KEYS.users, users);
-  alert("⚠️ Konti yasubijwe kuri Pending.");
+  alert("âš ï¸ Konti yasubijwe kuri Pending.");
   refreshAllDashboardViews();
 }
 
@@ -3355,17 +3353,17 @@ function makeUserAdmin(userId) {
   let users = getCollection(STORAGE_KEYS.users, []);
   users = users.map(u => (String(u.id) === String(userId) ? { ...u, role: "Admin", status: "Active" } : u));
   setCollection(STORAGE_KEYS.users, users);
-  alert("✅ Umuser yahinduwe Admin kandi ahawe uburenganzira!");
+  alert("âœ… Umuser yahinduwe Admin kandi ahawe uburenganzira!");
   refreshAllDashboardViews();
 }
 
 function deleteUser(userId) {
   if (!requireAdminPermission("gusiba umukoresha")) return;
-  if (!confirm("⚠️ Urashaka rwose gusiba uyu mukoresha muri system?")) return;
+  if (!confirm("âš ï¸ Urashaka rwose gusiba uyu mukoresha muri system?")) return;
   let users = getCollection(STORAGE_KEYS.users, []);
   users = users.filter(u => String(u.id) !== String(userId));
   setCollection(STORAGE_KEYS.users, users);
-  alert("✅ Umukoresha yasibwe neza!");
+  alert("âœ… Umukoresha yasibwe neza!");
   refreshAllDashboardViews();
 }
 
@@ -3399,7 +3397,7 @@ function exportSystemBackup() {
 
   localStorage.setItem(STORAGE_KEYS.lastBackup, new Date().toISOString());
   renderLastBackupInfo();
-  alert("✅ Backup (.json) yamanuwe neza!");
+  alert("âœ… Backup (.json) yamanuwe neza!");
 }
 
 function importSystemBackup(event) {
@@ -3408,7 +3406,7 @@ function importSystemBackup(event) {
   const file = (event && event.target && event.target.files && event.target.files[0]) ||
     (fileInput && fileInput.files && fileInput.files[0]);
   if (!file) {
-    alert("⚠️ Nyamuneka hitamo dosiye ya .json mbere yo gukanda Restore.");
+    alert("âš ï¸ Nyamuneka hitamo dosiye ya .json mbere yo gukanda Restore.");
     return;
   }
 
@@ -3418,15 +3416,15 @@ function importSystemBackup(event) {
       const parsed = JSON.parse(e.target.result);
       const dataToRestore = parsed.state || parsed;
       if (!applyFullSystemState(dataToRestore)) {
-        alert("❌ Dosiye ya backup ntabwo ifite imiterere yemewe.");
+        alert("âŒ Dosiye ya backup ntabwo ifite imiterere yemewe.");
         return;
       }
 
       saveCollectionToCloud("restore_backup", getFullSystemState());
-      alert("✅ Amakuru yagaruwe neza (Restore completed)!");
+      alert("âœ… Amakuru yagaruwe neza (Restore completed)!");
       refreshAllDashboardViews();
     } catch {
-      alert("❌ Dosiye yatoranyijwe si JSON nziza.");
+      alert("âŒ Dosiye yatoranyijwe si JSON nziza.");
     } finally {
       if (event && event.target) event.target.value = "";
       if (fileInput) fileInput.value = "";
@@ -3478,23 +3476,23 @@ async function uploadDocumentFromBrowser() {
   const file = fileInput && fileInput.files ? fileInput.files[0] : null;
 
   if (!title) {
-    alert("⚠️ Nyamuneka shyiramo izina ry'inyandiko (Title).");
+    alert("âš ï¸ Nyamuneka shyiramo izina ry'inyandiko (Title).");
     return;
   }
 
   if (!file) {
-    alert("⚠️ Nyamuneka hitamo ifayilo (PDF, Image, cyangwa Doc).");
+    alert("âš ï¸ Nyamuneka hitamo ifayilo (PDF, Image, cyangwa Doc).");
     return;
   }
 
   const maxMB = 1024;
   if (file.size > maxMB * 1024 * 1024) {
-    alert(`⚠️ Ifayilo ni nini cyane (irengeje ${maxMB} MB). Nyamuneka hitamo ifayilo itarengeje ${maxMB} MB.`);
+    alert(`âš ï¸ Ifayilo ni nini cyane (irengeje ${maxMB} MB). Nyamuneka hitamo ifayilo itarengeje ${maxMB} MB.`);
     return;
   }
 
   if (progressText) {
-    progressText.textContent = "⏳ Birimo koherezwa...";
+    progressText.textContent = "â³ Birimo koherezwa...";
   }
 
   try {
@@ -3570,14 +3568,14 @@ async function uploadDocumentFromBrowser() {
     if (titleInput) titleInput.value = "";
     if (fileInput) fileInput.value = "";
     if (progressText) {
-      progressText.textContent = `✅ Byoherejwe neza (${sizeLabel})!`;
+      progressText.textContent = `âœ… Byoherejwe neza (${sizeLabel})!`;
     }
   } catch (err) {
     console.error("Upload error:", err);
     if (progressText) {
-      progressText.textContent = "❌ Ntibikunze kohereza inyandiko.";
+      progressText.textContent = "âŒ Ntibikunze kohereza inyandiko.";
     }
-    alert("❌ Habaye ikibazo mu kohereza inyandiko.");
+    alert("âŒ Habaye ikibazo mu kohereza inyandiko.");
   }
 }
 
@@ -3598,8 +3596,8 @@ function renderDocumentsList() {
   systemDocs.forEach((doc, index) => {
     const docTitle = doc.title || doc.fileName || "Document";
     const fileName = doc.fileName || docTitle;
-    const sizeText = doc.sizeLabel || doc.fileSize || (doc.sizeKB ? `${doc.sizeKB} KB` : "—");
-    const dateText = doc.uploadedAt || doc.uploadDate || "—";
+    const sizeText = doc.sizeLabel || doc.fileSize || (doc.sizeKB ? `${doc.sizeKB} KB` : "â€”");
+    const dateText = doc.uploadedAt || doc.uploadDate || "â€”";
     const fileHref = doc.url || doc.fileUrl || doc.fileData || "";
 
     const viewBtn = `<button type="button" onclick="viewDocumentInline('${doc.id}')" style="background:#0284c7; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:11px;">Reba</button>`;
@@ -3762,13 +3760,13 @@ function closeDocumentPreview() {
 
 function deleteDocument(docId) {
   if (!requireAdminPermission("gusiba amadosiye")) return;
-  if (!confirm("⚠️ Urashaka rwose gusiba iyi nyandiko muri system?")) return;
+  if (!confirm("âš ï¸ Urashaka rwose gusiba iyi nyandiko muri system?")) return;
 
   let systemDocs = getCollection(STORAGE_KEYS.docs, []);
   systemDocs = systemDocs.filter(doc => String(doc.id) !== String(docId));
   setCollection(STORAGE_KEYS.docs, systemDocs);
 
-  alert("✅ Inyandiko yasibwe neza!");
+  alert("âœ… Inyandiko yasibwe neza!");
   renderDocumentsList();
   loadAnalyticsData();
 }
@@ -3949,7 +3947,7 @@ function saveHomeFinancialUser(event) {
   const rawName = nameInput.value.trim();
   const amount = amountInput.value.trim();
   if (!rawName || !amount) {
-    alert("⚠️ Nyamuneka andika izina n'umubare w'amafaranga.");
+    alert("âš ï¸ Nyamuneka andika izina n'umubare w'amafaranga.");
     return;
   }
 
@@ -4010,7 +4008,7 @@ function updateHomeProfilePicture(event) {
     fileInput.value = "";
     applyUserProfileUI();
     renderAdminTable();
-    alert("✅ Ifoto y'umwirondoro yahinduwe neza!");
+    alert("âœ… Ifoto y'umwirondoro yahinduwe neza!");
   };
   reader.readAsDataURL(file);
 }
@@ -4022,7 +4020,7 @@ function saveUserProfileChanges() {
 
   const newName = nameInput.value.trim();
   if (!newName) {
-    alert("⚠️ Nyamuneka andika izina rishya.");
+    alert("âš ï¸ Nyamuneka andika izina rishya.");
     return;
   }
 
@@ -4036,7 +4034,7 @@ function saveUserProfileChanges() {
   nameInput.value = "";
   applyUserProfileUI();
   renderAdminTable();
-  alert("✅ Umwirondoro wahinduwe neza!");
+  alert("âœ… Umwirondoro wahinduwe neza!");
 }
 
 function applyUserProfileUI() {
@@ -4062,7 +4060,7 @@ function applyUserProfileUI() {
 
   const welcomeTitle = document.getElementById("welcomeTitle");
   if (welcomeTitle) {
-    welcomeTitle.innerText = `🏠 Ikaze kuri Home, ${currentUser.name || "Umukoresha"}`;
+    welcomeTitle.innerText = `ðŸ  Ikaze kuri Home, ${currentUser.name || "Umukoresha"}`;
   }
 
   const isAdmin = currentUser.role === "Admin";
@@ -4165,7 +4163,7 @@ function renderChatMessages() {
 
 function deleteChatMessage(messageId) {
   if (!requireAdminPermission("gusiba ubutumwa")) return;
-  if (!confirm("⚠️ Urashaka rwose gusiba ubu butumwa?")) return;
+  if (!confirm("âš ï¸ Urashaka rwose gusiba ubu butumwa?")) return;
 
   let messages = getCollection(STORAGE_KEYS.chat, []);
   messages = messages.filter(msg => String(msg.id) !== String(messageId));
@@ -4175,7 +4173,7 @@ function deleteChatMessage(messageId) {
 
 function clearAllChatMessages() {
   if (!requireAdminPermission("gusiba ubutumwa bwose")) return;
-  if (!confirm("⚠️ Urashaka gusiba ubutumwa bwose bw'ikiganiro?")) return;
+  if (!confirm("âš ï¸ Urashaka gusiba ubutumwa bwose bw'ikiganiro?")) return;
 
   setCollection(STORAGE_KEYS.chat, []);
   renderChatMessages();
@@ -4274,7 +4272,7 @@ function renderAnnouncements() {
 
 function deleteAnnouncement(announcementId) {
   if (!requireAdminPermission("gusiba amatangazo")) return;
-  if (!confirm("⚠️ Urashaka rwose gusiba iri tangazo?")) return;
+  if (!confirm("âš ï¸ Urashaka rwose gusiba iri tangazo?")) return;
 
   let list = getCollection(STORAGE_KEYS.announcements, []);
   list = list.filter(item => String(item.id) !== String(announcementId));
@@ -4311,7 +4309,7 @@ function submitFeedbackItem() {
 
 function deleteFeedbackItem(feedbackId) {
   if (!requireAdminPermission("gusiba ibitekerezo")) return;
-  if (!confirm("⚠️ Urashaka gusiba iki gitekerezo / icyifuzo?")) return;
+  if (!confirm("âš ï¸ Urashaka gusiba iki gitekerezo / icyifuzo?")) return;
 
   let list = getCollection(STORAGE_KEYS.feedback, []);
   list = list.filter(item => String(item.id) !== String(feedbackId));
@@ -4321,7 +4319,7 @@ function deleteFeedbackItem(feedbackId) {
 
 function clearAllFeedbackItems() {
   if (!requireAdminPermission("gusiba ibitekerezo byose")) return;
-  if (!confirm("⚠️ Urashaka gusiba ibyifuzo n'ibitekerezo byose?")) return;
+  if (!confirm("âš ï¸ Urashaka gusiba ibyifuzo n'ibitekerezo byose?")) return;
 
   setCollection(STORAGE_KEYS.feedback, []);
   renderFeedbackItems();
@@ -4367,7 +4365,7 @@ function renderFeedbackItems() {
     container.innerHTML += `
       <div style="background:#1e293b; border-left:3px solid #34d399; padding:8px 10px; border-radius:6px; font-size:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px; gap:8px;">
-          <strong style="color:#6ee7b7;">${escapeHtmlSafe(item.category)} • ${escapeHtmlSafe(item.author)} (${escapeHtmlSafe(item.role)})</strong>
+          <strong style="color:#6ee7b7;">${escapeHtmlSafe(item.category)} â€¢ ${escapeHtmlSafe(item.author)} (${escapeHtmlSafe(item.role)})</strong>
           <span style="display:inline-flex; align-items:center; gap:6px; font-size:10px; color:#94a3b8;">
             <span>${escapeHtmlSafe(sentLabel)}</span>
             ${deleteSingleBtn}
@@ -4497,4 +4495,3 @@ document.addEventListener("DOMContentLoaded", () => {
     syncWithCloud(false);
   }
 });
->>>>>>> 65b61a334db95236a511e4cd1a2759fcfe4a37fc
